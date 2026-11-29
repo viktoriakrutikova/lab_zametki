@@ -10,7 +10,6 @@ from ui.main_window import MainWindow
 
 
 def main():
-    """Создаёт объекты всех слоёв и запускает главный цикл."""
     root = tk.Tk()
     try:
         storage = JsonNoteStorage(NOTES_FILE)
