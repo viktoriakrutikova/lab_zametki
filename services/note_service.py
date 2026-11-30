@@ -46,16 +46,6 @@ class NoteService:
         return [note for note in self.get_all()
                 if query in note.title.lower() or query in note.text.lower()]
 
-    def export_to_text(self, path):
-        try:
-            with open(path, "w", encoding="utf-8") as file:
-                for note in self.notes:
-                    file.write(f"{note.title} ({note.updated_at})\n")
-                    file.write(f"{note.text}\n")
-                    file.write("-" * 40 + "\n")
-        except OSError as error:
-            raise StorageError(f"Не удалось экспортировать: {error}") from error
-
     def _check_title(self, title):
         title = title.strip()
         if not title:
